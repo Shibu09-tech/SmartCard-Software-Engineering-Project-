@@ -1,6 +1,7 @@
 # SmartCard Benefits Guide: A Situation-Based Card Recommendation System
 
 This is a complete full-stack web application built to help users manage multiple debit and credit cards, track benefits, and receive situational recommendations for maximum reward yield.
+The SmartCard Benefits Guide simplifies complex card reward structures by providing data-driven, situation-based recommendations. Users can store multiple cards, analyze benefits, and instantly determine the best card to use based on transaction category and amount.
 
 ## Academic Reviewer Note
 The application has been explicitly designed for clean architecture and easy academic testing. It uses `sqlite3` for the database to ensure zero-configuration deployment. 
