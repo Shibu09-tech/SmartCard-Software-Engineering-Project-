@@ -25,6 +25,7 @@ const db = new sqlite3.Database(dbPath, (err) => {
                 bank_name TEXT NOT NULL,
                 card_name TEXT NOT NULL,
                 card_type TEXT NOT NULL,
+                reward_balance INTEGER DEFAULT 0,
                 FOREIGN KEY (user_id) REFERENCES Users(id) ON DELETE CASCADE
             )`);
 
@@ -36,6 +37,36 @@ const db = new sqlite3.Database(dbPath, (err) => {
                 reward_points INTEGER DEFAULT 0,
                 description TEXT,
                 FOREIGN KEY (card_id) REFERENCES Cards(id) ON DELETE CASCADE
+            )`);
+
+            // NEW: Table for predefined cards
+            db.run(`CREATE TABLE IF NOT EXISTS MasterCards (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                bank_name TEXT NOT NULL,
+                card_name TEXT NOT NULL,
+                card_type TEXT NOT NULL,
+                points_value_in_inr REAL DEFAULT 0.25
+            )`);
+
+            // NEW: Table for predefined benefits
+            db.run(`CREATE TABLE IF NOT EXISTS MasterBenefits (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                master_card_id INTEGER NOT NULL,
+                category TEXT NOT NULL,
+                cashback_percent REAL DEFAULT 0,
+                reward_points INTEGER DEFAULT 0,
+                description TEXT,
+                FOREIGN KEY (master_card_id) REFERENCES MasterCards(id) ON DELETE CASCADE
+            )`);
+
+            // NEW: Table for daily offers
+            db.run(`CREATE TABLE IF NOT EXISTS Offers (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                category TEXT NOT NULL,
+                bank_name TEXT NOT NULL,
+                title TEXT NOT NULL,
+                description TEXT,
+                expiry_date TEXT
             )`);
         });
     }

@@ -19,7 +19,7 @@ const Login = ({ onLogin }) => {
 
     try {
       setLoading(true);
-      const res = await fetch('http://localhost:5000/api/auth/login', {
+      const res = await fetch('http://localhost:5001/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -54,7 +54,7 @@ const Login = ({ onLogin }) => {
           <img src="/logo.png" alt="Logo" className="h-28 w-auto object-contain drop-shadow-xl" onError={(e) => e.target.style.display = 'none'} />
         </div>
         <h2 className="mt-2 text-center text-3xl font-extrabold text-slate-900 tracking-tight">
-          Welcome back
+          Welcome
         </h2>
         <p className="mt-2 text-center text-sm text-slate-600">
           Manage your cards and maximize your benefits

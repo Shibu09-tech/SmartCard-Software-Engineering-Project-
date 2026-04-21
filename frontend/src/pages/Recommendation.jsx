@@ -46,7 +46,7 @@ const Recommendation = ({ user }) => {
   const [error, setError] = useState('');
 
   const token = localStorage.getItem('token');
-  const API_URL = 'http://localhost:5000/api';
+  const API_URL = 'http://localhost:5001/api';
 
   const getRecommendation = async (e) => {
     e.preventDefault();
